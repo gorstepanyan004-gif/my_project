@@ -29,3 +29,14 @@
 ```bash (Linux)
 git clone https://github.com/gorstepanyan004-gif/my_project/TechSHop.git
 cd TechSHop/backend
+```
+Install dependencies
+```
+1. npm install
+2. npm run seed
+3. npm run dev
+4. npm start
+ Server will run at: http://localhost:5000
+```
+Open << frontend/index.html >> in your browser for the public store.
+Open << admin-frontend/login.html >> in your browser for the admin panel.
