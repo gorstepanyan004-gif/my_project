@@ -1,0 +1,446 @@
+/* ------------------------------------------
+   Root variables — global color palette
+------------------------------------------- */
+:root{
+    --accent:#7c3aed;
+    --accent-dark:#48236b;
+    --bg:#0f0f17;
+    --card:#14141a;
+    --soft:#1b1b24;
+    --text:#eef0f6;
+    --muted:#9aa0b4;
+}
+
+/* Reset / base setup */
+*{
+    box-sizing:border-box;
+}
+
+/* Global page styling */
+body{
+    margin:0;
+    font-family:Inter,system-ui,Helvetica,Arial;
+    color:var(--text);
+    background:linear-gradient(180deg,#06060a 0%, #0f0f17 100%);
+}
+
+/* ------------------------------------------
+   HEADER + NAVIGATION
+------------------------------------------- */
+header{
+    position:sticky;         /* Keeps header visible while scrolling */
+    top:0;
+    z-index:40;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 18px;
+    background:rgba(6,6,10,0.6); /* Transparent dark background */
+    backdrop-filter:blur(6px);   /* Blurred glass effect */
+    border-bottom:1px solid rgba(255,255,255,0.03);
+}
+
+/* Brand section (logo + title) */
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo{
+    width:56px;
+    height:56px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),#0b0b0b);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 30px rgba(124,58,237,0.12);
+}
+
+/* Logo SVG sizing */
+.logo svg{
+    width:38px;
+    height:38px;
+}
+
+/* Title styling */
+.site-title{
+    line-height:1;
+}
+.site-title .main{
+    font-weight:800;
+    font-size:18px;
+}
+.site-title .sub{
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* Navigation section */
+nav{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+nav a, nav button{
+    color:var(--text);
+    text-decoration:none;
+    background:none;
+    border:0;
+    padding:6px 8px;
+    font-weight:600;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+/* Underline hover animation */
+nav a{
+    position:relative;
+}
+nav a::after{
+    content:'';
+    position:absolute;
+    left:8%;
+    right:8%;
+    height:2px;
+    background:transparent;
+    bottom:-6px;
+    border-radius:4px;
+    transition:all .18s;
+}
+
+nav a:hover{
+    color:var(--accent);
+}
+nav a:hover::after{
+    background:linear-gradient(90deg,var(--accent),#b794f4);
+}
+
+/* Header right-side controls (search, login, cart) */
+.controls{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+/* Search bar */
+.search{
+    display:flex;
+    align-items:center;
+    background:var(--soft);
+    padding:6px;
+    border-radius:12px;
+}
+
+.search input{
+    border:0;
+    background:transparent;
+    color:var(--text);
+    padding:8px 10px;
+    min-width:180px;
+}
+
+/* Icon buttons (login/cart) */
+.icon-btn{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.04);
+    padding:8px;
+    border-radius:10px;
+    color:var(--text);
+    cursor:pointer;
+}
+
+/* ------------------------------------------
+   HERO SLIDER
+------------------------------------------- */
+.slider{
+    position:relative;
+    height:360px;
+    overflow:hidden;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+}
+
+/* Horizontal slide container */
+.slides{
+    display:flex;
+    height:100%;
+    transition:transform .6s cubic-bezier(.2,.9,.3,1); /* Smooth slide animation */
+}
+
+/* Single slide */
+.slide{
+    min-width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+/* Text overlay on slides */
+.slide-overlay{
+    position:absolute;
+    left:32px;
+    bottom:40px;
+    color:var(--text);
+    max-width:640px;
+}
+
+.slide h1{
+    font-size:32px;
+    margin:0 0 6px;
+}
+
+.slide p{
+    margin:0;
+    color:var(--muted);
+}
+
+/* Slider navigation buttons */
+.slider-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(11,11,14,0.5);
+    border:0;
+    color:var(--text);
+    padding:10px 14px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#prev{ left:18px; }
+#next{ right:18px; }
+
+/* ------------------------------------------
+   MAIN CONTENT
+------------------------------------------- */
+main{
+    max-width:1200px;
+    margin:18px auto;
+    padding:0 18px;
+}
+
+/* Section header for product list */
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:18px;
+}
+
+.section-head h2{
+    margin:0;
+    font-size:20px;
+}
+
+/* Product grid layout */
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-top:12px;
+}
+
+/* Product card */
+.card{
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+    padding-bottom:12px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 8px 34px rgba(2,6,23,0.45);
+}
+
+.card img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+}
+
+.card .meta{
+    padding:12px;
+}
+.card .name{
+    font-weight:700;
+}
+.card .price{
+    color:var(--accent);
+    font-weight:800;
+    margin-top:8px;
+}
+
+/* Card action buttons */
+.card .actions{
+    margin-top:10px;
+    display:flex;
+    gap:8px;
+}
+
+/* Buttons */
+.btn{
+    padding:8px 10px;
+    border-radius:8px;
+    border:0;
+    cursor:pointer;
+}
+
+.btn.primary{
+    background:var(--accent);
+    color:#fff;
+}
+
+.btn.ghost{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    color:var(--text);
+}
+
+/* ------------------------------------------
+   ABOUT SECTION
+------------------------------------------- */
+.about{
+    display:flex;
+    gap:18px;
+    margin-top:28px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);
+    padding:18px;
+    border-radius:12px;
+}
+
+.about .col{
+    flex:1;
+}
+
+.about .images{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.about img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.about .text{
+    padding:8px;
+}
+
+/* ------------------------------------------
+   MAP SECTION
+------------------------------------------- */
+.map-wrap{
+    margin-top:28px;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.04);
+}
+
+iframe{
+    width:100%;
+    height:320px;
+    border:0;
+}
+
+/* ------------------------------------------
+   FOOTER
+------------------------------------------- */
+footer{
+    margin-top:18px;
+    padding:20px;
+    text-align:center;
+    color:var(--muted);
+}
+
+/* ------------------------------------------
+   MODALS (Auth / Cart / Checkout)
+------------------------------------------- */
+.modal-backdrop{
+    position:fixed;
+    inset:0;
+    display:none; /* Hidden by default */
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,0.6);
+    z-index:120;
+}
+
+.modal{
+    background:#0f0f14;
+    padding:18px;
+    border-radius:12px;
+    color:var(--text);
+    width:360px;
+    max-width:94%;
+    box-shadow:0 12px 40px rgba(2,6,23,0.6);
+}
+
+/* Modal tabs (login vs. register) */
+.tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:12px;
+}
+
+.tabs button{
+    flex:1;
+    padding:8px;
+    border-radius:8px;
+    border:0;
+    background:#14141a;
+    color:#cfcfd6;
+}
+
+.tabs button.active{
+    background:linear-gradient(90deg,var(--accent),var(--accent-dark));
+    color:#fff;
+}
+
+/* Modal labels + inputs */
+label{
+    display:block;
+    margin-top:8px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+input[type=text],input[type=email],input[type=password],input[type=tel]{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    border-radius:8px;
+    border:0;
+    background:#15151a;
+    color:var(--text);
+}
+
+/* Notes / validation messages */
+.note{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:8px;
+}
+
+/* ------------------------------------------
+   RESPONSIVE BREAKPOINTS
+------------------------------------------- */
+@media (max-width:1024px){
+    .products{grid-template-columns:repeat(3,1fr);}
+}
+
+@media (max-width:760px){
+    nav{display:none;} /* Hide navigation on mobile */
+    .products{grid-template-columns:repeat(2,1fr);}
+    .slider{height:260px;}
+    .slide-overlay h1{font-size:20px;}
+}
+
+@media (max-width:420px){
+    .products{grid-template-columns:1fr;}
+    .search input{min-width:80px;}
+}

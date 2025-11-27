@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- Linking main stylesheet -->
+  <link rel="stylesheet" type="text/css" href="style.css" media="screen" />
+
+  <!-- Website title -->
+  <title>TimeLux Watches — Demo Store</title>
+</head>
+
+<body>
+
+  <!-- ================= HEADER SECTION ================= -->
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <!-- SVG brand logo with gradient background -->
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#7c3aed"/>
+              <stop offset="1" stop-color="#0b0b0b"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Logo container -->
+          <rect x="1" y="1" width="62" height="62" rx="12" fill="url(#g1)" />
+
+          <!-- Decorative circle -->
+          <circle cx="32" cy="28" r="12" fill="rgba(255,255,255,0.06)" />
+
+          <!-- Watch-hand style line drawing -->
+          <path d="M32 20 L34 32 L44 34" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <!-- Faded TL text -->
+          <text x="10" y="54" fill="rgba(255,255,255,0.12)" font-size="9" font-family="sans-serif">TL</text>
+        </svg>
+      </div>
+
+      <div class="site-title">
+        <!-- Brand main title -->
+        <div class="main">TimeLux</div>
+
+        <!-- Store description -->
+        <div class="sub">Luxury Watches — Yerevan, Armenia</div>
+      </div>
+    </div>
+
+    <!-- Top navigation menu -->
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#info">Info</a>
+
+      <div class="controls">
+        <!-- Search bar -->
+        <div class="search" role="search">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35"...></path></svg>
+          <input id="searchInput" placeholder="Search products..." aria-label="Search products" />
+        </div>
+
+        <!-- Login button -->
+        <button id="btn-login" class="icon-btn">Login</button>
+
+        <!-- Cart button showing item count -->
+        <button id="btn-cart" class="icon-btn">Cart (<span id="cart-count">0</span>)</button>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ================= SLIDER SECTION ================= -->
+  <div class="slider" id="home">
+    <div class="slides" id="slides">
+
+      <!-- Slide #1 -->
+      <div class="slide" style="background-image: url('images/slide01.jpg');">
+        <div class="slide-overlay">
+          <h1>Timeless Elegance</h1>
+          <p>Discover luxury timepieces...</p>
+        </div>
+      </div>
+
+      <!-- Slide #2 -->
+      <div class="slide" style="background-image:url('images/slide03.jpg')">
+        <div class="slide-overlay">
+          <h1>New Arrivals</h1>
+          <p>Explore the latest collections.</p>
+        </div>
+      </div>
+
+      <!-- Slide #3 -->
+      <div class="slide" style="background-image:url('images/slide05.jpg')">
+        <div class="slide-overlay">
+          <h1>Limited Editions</h1>
+          <p>Exclusive pieces...</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Slider navigation buttons -->
+    <button class="slider-btn" id="prev">❮</button>
+    <button class="slider-btn" id="next">❯</button>
+  </div>
+
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+
+    <!-- Products header -->
+    <div class="section-head">
+      <h2>Products</h2>
+      <div style="color:var(--muted);font-size:14px">
+        Showing <span id="show-count">12</span> items
+      </div>
+    </div>
+
+    <!-- Dynamic product list rendered from JS -->
+    <section class="products" id="product-list" aria-live="polite"></section>
+
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <div class="about" id="about">
+
+      <!-- Left images -->
+      <div class="col images">
+        <img src="images/left1.jpg" alt="Team left" />
+        <img src="images/left2.jpg" alt="Team left 2" />
+      </div>
+
+      <!-- About text -->
+      <div class="col text">
+        <h3>About TimeLux</h3>
+        <p>Store description, mission, and team info.</p>
+        <p><strong>Address:</strong> Yerevan, Armenia<br>
+        <strong>Phone:</strong> +374 94 169636</p>
+      </div>
+
+      <!-- Right images -->
+      <div class="col images">
+        <img src="images/1.jpg" alt="Team right" />
+        <img src="images/right2.jpg" alt="Team right 2" />
+      </div>
+    </div>
+
+
+    <!-- ========== GOOGLE MAP SECTION ========== -->
+    <div class="map-wrap" id="contact">
+      <!-- Embedded Google Map pointing to Yerevan -->
+      <iframe src="https://www.google.com/maps?q=Yerevan,Armenia&output=embed" title="Map to TimeLux"></iframe>
+    </div>
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    © 2025 TimeLux Watches — Yerevan, Armenia • Phone: +374 94 169636
+  </footer>
+
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Auth Modal: login & registration -->
+  <div id="modal-auth" class="modal-backdrop">
+    <div class="modal">
+      
+      <!-- Modal header -->
+      <div style="display:flex;justify-content:space-between;">
+        <strong id="modal-title">Login / Register</strong>
+        <button id="auth-close">✕</button>
+      </div>
+
+      <!-- Tab switcher -->
+      <div class="tabs">
+        <button id="tab-login" class="active">Login</button>
+        <button id="tab-register">Register</button>
+      </div>
+
+      <!-- Login form -->
+      <div id="login-form">
+        <label>Email</label>
+        <input id="login-email" type="email" />
+
+        <label>Password</label>
+        <input id="login-pass" type="password" />
+
+        <div style="text-align:right">
+          <button class="btn primary" id="btn-do-login">Login</button>
+        </div>
+
+        <!-- Error message -->
+        <p id="login-error" class="note"></p>
+      </div>
+
+      <!-- Registration form -->
+      <div id="register-form" style="display:none">
+        <label>Name</label>
+        <input id="reg-name" type="text" />
+
+        <label>Email</label>
+        <input id="reg-email" type="email" />
+
+        <label>Password (min 6 chars)</label>
+        <input id="reg-pass" type="password" />
+
+        <div style="text-align:right">
+          <button class="btn primary" id="btn-do-register">Register</button>
+        </div>
+
+        <!-- Registration error -->
+        <p id="reg-error" class="note"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Cart Modal -->
+  <div id="modal-cart" class="modal-backdrop">
+    <div class="modal">
+
+      <div style="display:flex;justify-content:space-between;">
+        <strong>Shopping Cart</strong>
+        <button id="cart-close">✕</button>
+      </div>
+
+      <!-- Cart items inserted dynamically -->
+      <div id="cart-body" style="max-height:320px;overflow:auto"></div>
+
+      <!-- Cart footer -->
+      <div style="display:flex;justify-content:space-between;">
+        <div class="note">Total: <strong id="cart-total">$0</strong></div>
+        <div>
+          <button class="btn ghost" id="btn-clear-cart">Clear</button>
+          <button class="btn primary" id="btn-checkout">Buy</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Checkout Modal -->
+  <div id="modal-checkout" class="modal-backdrop">
+    <div class="modal">
+
+      <div style="display:flex;justify-content:space-between;">
+        <strong>Checkout</strong>
+        <button id="checkout-close">✕</button>
+      </div>
+
+      <!-- Payment form -->
+      <p class="note">Choose payment method and enter card details (demo).</p>
+
+      <label>Payment method</label>
+      <div style="display:flex;gap:8px">
+        <label><input type="radio" name="pay" value="visa" checked> Visa</label>
+        <label><input type="radio" name="pay" value="arca"> Arca</label>
+      </div>
+
+      <label>Cardholder name</label>
+      <input id="card-name" type="text"/>
+
+      <label>Card number</label>
+      <input id="card-number" type="text"/>
+
+      <div style="display:flex;gap:8px">
+        <div>
+          <label>Expiry (MM/YY)</label>
+          <input id="card-exp" type="text"/>
+        </div>
+
+        <div>
+          <label>CVV</label>
+          <input id="card-cvv" type="text"/>
+        </div>
+      </div>
+
+      <div style="text-align:right">
+        <button class="btn primary" id="btn-pay">Pay</button>
+      </div>
+
+      <!-- Payment error -->
+      <p id="pay-error" class="note"></p>
+
+    </div>
+  </div>
+
+
+  <!-- Success Modal -->
+  <div id="modal-success" class="modal-backdrop">
+    <div class="modal">
+
+      <div style="text-align:center">
+        <div style="font-size:34px">🎉</div>
+        <h3>Congratulations!</h3>
+        <p>Your order has been placed successfully.</p>
+        <button class="btn primary" id="success-ok">OK</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Main JavaScript file controlling interactions -->
+  <script src="main.js"></script>
+
+</body>
+</html>
